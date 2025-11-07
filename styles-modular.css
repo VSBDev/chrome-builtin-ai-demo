@@ -1,0 +1,26 @@
+/**
+ * Chrome Built-in AI Demo - Modular CSS Architecture
+ * 
+ * This demonstrates CSS best practices for large applications:
+ * - Modular file structure
+ * - Separation of concerns
+ * - Maintainable and scalable
+ * - Easy to theme and customize
+ * 
+ * @author Victor Sanchez Belmar - GDE in Web Technologies
+ */
+
+/* 1. Design Tokens - Centralized variables */
+@import url('./styles/01-variables.css');
+
+/* 2. Base Styles - Reset and fundamentals */
+@import url('./styles/02-base.css');
+
+/* 3. Layout - Page structure */
+@import url('./styles/03-layout.css');
+
+/* 4. Components - Reusable UI elements */
+@import url('./styles/05-components.css');
+
+/* 5. Demos - Feature-specific styles */
+@import url('./styles/06-demos.css');

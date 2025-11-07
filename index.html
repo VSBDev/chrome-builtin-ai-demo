@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSP handled by Netlify headers for better security -->
+    <title>Chrome Built-in AI APIs Demo | DevFest 2025</title>
+    <meta name="description" content="Interactive demo showcasing Chrome's Built-in AI APIs powered by Gemini Nano - DevFest 2025 by Victor Sanchez Belmar, GDE in Web Technologies">
+    
+    <!-- Origin Trial Tokens for Chrome Built-in AI APIs -->
+    <meta http-equiv="origin-trial" content="AgppadyW+KLL/x/c2deHYIhPRvVV+/3/z5YwYaCbkIubvaSHNUGEJcr4faNrZvdcyPqpKFeoDVIq0Zc2ejbDzwcAAABmeyJvcmlnaW4iOiJodHRwczovL2RpZ2l0YWxtaXNoYXBzLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDB9">
+    <meta http-equiv="origin-trial" content="A3Yl/7PaHGKY//gV04CYzIrv0lQUAmnS2ud6sCUANrxDmXFnP9832bzIYHre+k266bAszxYStE8U08NNfZGLEwcAAACEeyJvcmlnaW4iOiJodHRwczovL3d3dy5kaWdpdGFsbWlzaGFwcy5jb206NDQzIiwiZmVhdHVyZSI6IkFJUmV3cml0ZXJBUEkiLCJleHBpcnkiOjE3Njk0NzIwMDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9">
+    <meta http-equiv="origin-trial" content="AowRSc5iu2bK/Ic+0t6atQLpZlmt36Du34j/UaY8dZHTQ1bRE2jYzN/AlokJiFvkM1Qm8h5eP4pv8ier2gIphQYAAABueyJvcmlnaW4iOiJodHRwczovL3d3dy5kaWdpdGFsbWlzaGFwcy5jb206NDQzIiwiZmVhdHVyZSI6IkFJV3JpdGVyQVBJIiwiZXhwaXJ5IjoxNzY5NDcyMDAwLCJpc1N1YmRvbWFpbiI6dHJ1ZX0=">
+    <meta http-equiv="origin-trial" content="AmEmq/5RbEv5KQB6VgvYCB0y/hF2HqGilqVbMx00Gz0dPOpXY9j0kw8UaC2JQ+DlgInIsXGwOA2/oHiZ57XISgkAAABzeyJvcmlnaW4iOiJodHRwczovL3d3dy5kaWdpdGFsbWlzaGFwcy5jb206NDQzIiwiZmVhdHVyZSI6IkFJUHJvb2ZyZWFkZXJBUEkiLCJleHBpcnkiOjE3NzkxNDg4MDAsImlzU3ViZG9tYWluIjp0cnVlfQ==">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom styles - Modular CSS Architecture -->
+    <link rel="stylesheet" href="/demos/chrome-aiv2/styles-modular.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🤖</span>
+                    <span class="logo-text">Chrome AI Demo</span>
+                </div>
+                <nav class="nav">
+                    <a href="#overview" class="nav-link">Overview</a>
+                    <a href="#apis" class="nav-link">APIs</a>
+                    <a href="#demos" class="nav-link">Demos</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Chrome Built-in AI APIs
+                        <span class="hero-subtitle">Powered by Gemini Nano</span>
+                    </h1>
+                    <p class="hero-description">
+                        Experience the future of web development with Chrome's client-side AI capabilities. 
+                        All processing happens on-device for enhanced privacy, reduced latency, and offline functionality.
+                    </p>
+                </div>
+                <div class="hero-visual">
+                    <div class="ai-animation">
+                        <div class="neural-network">
+                            <div class="node"></div>
+                            <div class="node"></div>
+                            <div class="node"></div>
+                            <div class="node"></div>
+                            <div class="node"></div>
+                            <div class="node"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overview Section -->
+        <section id="overview" class="overview">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">What is Chrome Built-in AI?</h2>
+                    <p class="section-description">
+                        Chrome's Built-in AI brings powerful AI capabilities directly to the browser, 
+                        enabling developers to create intelligent web applications without external dependencies.
+                    </p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3 class="feature-title">Privacy First</h3>
+                        <p class="feature-description">
+                            All AI processing happens locally on the user's device, ensuring data never leaves their machine.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3 class="feature-title">Lightning Fast</h3>
+                        <p class="feature-description">
+                            No network requests means instant responses and seamless offline functionality.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3 class="feature-title">Cost Effective</h3>
+                        <p class="feature-description">
+                            Reduce server costs by moving AI inference to the client-side with no API fees.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- API Status Section -->
+        <section id="apis" class="apis">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Available APIs</h2>
+                    <p class="section-description">
+                        Explore the current status and capabilities of Chrome's Built-in AI APIs
+                    </p>
+                </div>
+                
+                <div class="api-status-grid">
+                    <div class="api-card" data-api="languageDetector">
+                        <div class="api-header">
+                            <div class="api-icon">🔍</div>
+                            <h3 class="api-name">Language Detector</h3>
+                            <span class="api-status stable">Stable</span>
+                        </div>
+                        <p class="api-description">
+                            Automatically detect the language of any given text.
+                        </p>
+                        <div class="api-requirements">
+                            <small>
+                                ✓ Chrome 138+ • ✓ ~2MB model • ✓ Works offline
+                            </small>
+                        </div>
+                        <div class="api-load-status" id="apiLoadStatusDetector">
+                            <span class="status-label">Status:</span>
+                            <span class="status-value" id="apiStatusValueDetector">Not Loaded</span>
+                        </div>
+                        <div class="api-actions">
+                            <button class="btn btn-primary" id="loadApiBtnDetector" data-action="test">
+                                <span class="btn-icon">⬇️</span>
+                                Load API
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="api-card" data-api="translator">
+                        <div class="api-header">
+                            <div class="api-icon">🌐</div>
+                            <h3 class="api-name">Translator</h3>
+                            <span class="api-status stable">Stable</span>
+                        </div>
+                        <p class="api-description">
+                            Translate text between languages using on-device AI models.
+                        </p>
+                        <div class="api-requirements">
+                            <small>
+                                ✓ Chrome 138+ • ✓ Language packs • ✓ Works offline
+                            </small>
+                        </div>
+                        <div class="api-load-status" id="apiLoadStatusTranslator">
+                            <span class="status-label">Status:</span>
+                            <span class="status-value" id="apiStatusValueTranslator">Not Loaded</span>
+                        </div>
+                        <div class="api-actions">
+                            <button class="btn btn-primary" id="loadApiBtnTranslator" data-action="test">
+                                <span class="btn-icon">⬇️</span>
+                                Load API
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="api-card" data-api="summarizer">
+                        <div class="api-header">
+                            <div class="api-icon">📝</div>
+                            <h3 class="api-name">Summarizer</h3>
+                            <span class="api-status stable">Stable</span>
+                        </div>
+                        <p class="api-description">
+                            Generate concise summaries of lengthy articles and documents.
+                        </p>
+                        <div class="api-requirements">
+                            <small>
+                                ✓ Chrome 138+ • ✓ Gemini Nano • ✓ Works offline
+                            </small>
+                        </div>
+                        <div class="api-load-status" id="apiLoadStatusSummarizer">
+                            <span class="status-label">Status:</span>
+                            <span class="status-value" id="apiStatusValueSummarizer">Not Loaded</span>
+                        </div>
+                        <div class="api-actions">
+                            <button class="btn btn-primary" id="loadApiBtnSummarizer" data-action="test">
+                                <span class="btn-icon">⬇️</span>
+                                Load API
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="api-card" data-api="writer">
+                        <div class="api-header">
+                            <div class="api-icon">✍️</div>
+                            <h3 class="api-name">Writer</h3>
+                            <span class="api-status trial">Origin Trial</span>
+                        </div>
+                        <p class="api-description">
+                            Create new content based on prompts and writing tasks.
+                        </p>
+                        <div class="api-requirements">
+                            <small>
+                                ✓ Chrome 137-142 • ✓ Origin Trial • ✓ Gemini Nano
+                            </small>
+                        </div>
+                        <div class="api-load-status" id="apiLoadStatusWriter">
+                            <span class="status-label">Status:</span>
+                            <span class="status-value" id="apiStatusValueWriter">Not Loaded</span>
+                        </div>
+                        <div class="api-actions">
+                            <button class="btn btn-primary" id="loadApiBtnWriter" data-action="test">
+                                <span class="btn-icon">⬇️</span>
+                                Load API
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Rewriter API Card -->
+                    <div class="api-card" data-api="rewriter">
+                        <div class="api-header">
+                            <div class="api-icon">🔄</div>
+                            <h3 class="api-name">Rewriter</h3>
+                            <span class="api-status trial">Origin Trial</span>
+                        </div>
+                        <p class="api-description">
+                            Revise and restructure text with configurable tone, format, and length.
+                        </p>
+                        <div class="api-requirements">
+                            <small>
+                                ✓ Chrome 137-142 • ✓ Origin Trial • ✓ Gemini Nano
+                            </small>
+                        </div>
+                        <div class="api-load-status" id="apiLoadStatusRewriter">
+                            <span class="status-label">Status:</span>
+                            <span class="status-value" id="apiStatusValueRewriter">Not Loaded</span>
+                        </div>
+                        <div class="api-actions">
+                            <button class="btn btn-primary" id="loadApiBtnRewriter" data-action="test">
+                                <span class="btn-icon">⬇️</span>
+                                Load API
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Proofreader API Card -->
+                    <div class="api-card" data-api="proofreader">
+                        <div class="api-header">
+                            <div class="api-icon">✅</div>
+                            <h3 class="api-name">Proofreader</h3>
+                            <span class="api-status trial">Origin Trial</span>
+                        </div>
+                        <p class="api-description">
+                            Correct grammar, spelling, and punctuation with AI-powered proofreading.
+                        </p>
+                        <div class="api-requirements">
+                            <small>
+                                ✓ Chrome 141-145 • ✓ Origin Trial • ✓ Gemini Nano
+                            </small>
+                        </div>
+                        <div class="api-load-status" id="apiLoadStatusProofreader">
+                            <span class="status-label">Status:</span>
+                            <span class="status-value" id="apiStatusValueProofreader">Not Loaded</span>
+                        </div>
+                        <div class="api-actions">
+                            <button class="btn btn-primary" id="loadApiBtnProofreader" data-action="test">
+                                <span class="btn-icon">⬇️</span>
+                                Load API
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Prompt API Card -->
+                    <div class="api-card" data-api="prompt">
+                        <div class="api-header">
+                            <div class="api-icon">💬</div>
+                            <h3 class="api-name">Prompt API</h3>
+                            <span class="api-status trial">Origin Trial</span>
+                        </div>
+                        <p class="api-description">
+                            Direct access to Gemini Nano for natural conversations and multimodal AI interactions.
+                        </p>
+                        <div class="api-requirements">
+                            <small>
+                                ✓ Chrome 138+ • ✓ Origin Trial • ✓ Gemini Nano • ✓ Multimodal
+                            </small>
+                        </div>
+                        <div class="api-load-status" id="apiLoadStatusPrompt">
+                            <span class="status-label">Status:</span>
+                            <span class="status-value" id="apiStatusValuePrompt">Not Loaded</span>
+                        </div>
+                        <div class="api-actions">
+                            <button class="btn btn-primary" id="loadApiBtnPrompt" data-action="test">
+                                <span class="btn-icon">⬇️</span>
+                                Load API
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demo Section -->
+        <section id="demos" class="demos">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Interactive Demos</h2>
+                    <p class="section-description">
+                        Try out the Chrome Built-in AI APIs with these interactive examples. Make sure to load the API first before using the demos.
+                    </p>
+                </div>
+                
+                <!-- Demo Tabs -->
+                <div class="demo-tabs">
+                    <button class="demo-tab active" data-demo="languageDetector">
+                        <span class="tab-icon">🔍</span>
+                        Language Detector
+                    </button>
+                    <button class="demo-tab" data-demo="translator">
+                        <span class="tab-icon">🌐</span>
+                        Translator
+                    </button>
+                    <button class="demo-tab" data-demo="summarizer">
+                        <span class="tab-icon">📝</span>
+                        Summarizer
+                    </button>
+                    <button class="demo-tab" data-demo="writer">
+                        <span class="tab-icon">✍️</span>
+                        Writer
+                    </button>
+                    <button class="demo-tab" data-demo="rewriter">
+                        <span class="tab-icon">🔄</span>
+                        Rewriter
+                    </button>
+                    <button class="demo-tab" data-demo="proofreader">
+                        <span class="tab-icon">✅</span>
+                        Proofreader
+                    </button>
+                    <button class="demo-tab" data-demo="prompt">
+                        <span class="tab-icon">💬</span>
+                        Prompt API
+                    </button>
+                </div>
+                
+                <!-- Language Detector Demo -->
+                <div class="demo-card demo-panel" id="demo-languageDetector">
+                    <div class="demo-header">
+                        <div class="demo-icon">🔍</div>
+                        <h3 class="demo-title">Language Detector API</h3>
+                    </div>
+                    
+                    <div class="demo-body">
+                        <!-- Progress Bar (shown during download) -->
+                        <div class="progress-container" id="progressContainer" style="display: none;">
+                            <div class="progress-label">Downloading Language Detection Model</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="progress-percentage" id="progressPercentage">0%</div>
+                        </div>
+                        
+                        <!-- Demo Interface -->
+                        <div class="demo-interface" id="demoInterface" style="display: none;">
+                            <!-- Left Column: Input -->
+                            <div class="input-column">
+                                <div class="input-group">
+                                    <textarea 
+                                        id="textInput" 
+                                        class="text-input" 
+                                        placeholder="Type or paste text in any language here..."
+                                        rows="3"
+                                    ></textarea>
+                                </div>
+                                
+                                <!-- Sample Text Buttons -->
+                                <div class="sample-texts">
+                                    <span class="sample-label">Try these examples:</span>
+                                    <div class="sample-buttons">
+                                        <button class="sample-btn" data-text="Hello, how are you today? I hope you're having a wonderful day!">🇺🇸 English</button>
+                                        <button class="sample-btn" data-text="Hola, ¿cómo estás hoy? ¡Espero que tengas un día maravilloso!">🇪🇸 Spanish</button>
+                                        <button class="sample-btn" data-text="Bonjour, comment allez-vous aujourd'hui? J'espère que vous passez une merveilleuse journée!">🇫🇷 French</button>
+                                        <button class="sample-btn" data-text="Guten Tag, wie geht es Ihnen heute? Ich hoffe, Sie haben einen wunderbaren Tag!">🇩🇪 German</button>
+                                        <button class="sample-btn" data-text="Ciao, come stai oggi? Spero che tu stia passando una giornata meravigliosa!">🇮🇹 Italian</button>
+                                        <button class="sample-btn" data-text="안녕하세요, 오늘 어떻게 지내세요? 좋은 하루 보내시길 바랍니다!">🇰🇷 Korean</button>
+                                        <button class="sample-btn" data-text="Olá, como você está hoje? Espero que você esteja tendo um dia maravilhoso!">🇵🇹 Portuguese</button>
+                                        <button class="sample-btn sample-btn-random" id="randomSample">🎲 Random</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="demo-actions">
+                                    <button class="btn btn-primary" id="detectLanguage">
+                                        <span class="btn-icon">🔍</span>
+                                        Detect Language
+                                    </button>
+                                    <button class="btn btn-secondary" id="clearText">
+                                        <span class="btn-icon">🗑️</span>
+                                        Clear
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Right Column: Results -->
+                            <div class="results-column">
+                                <div class="results-placeholder" id="resultsPlaceholder" role="region" aria-label="Results area">
+                                    <div class="placeholder-content">
+                                        <span class="placeholder-icon" role="img" aria-label="Point left icon">👈</span>
+                                        <p class="placeholder-text">Results will appear here</p>
+                                    </div>
+                                </div>
+                                <div class="results-container" id="resultsContainer" style="display: none;" role="region" aria-live="polite" aria-label="Detection results">
+                                    <h4 class="results-title">Detected Language</h4>
+                                    <div class="detection-primary">
+                                        <div class="primary-language">
+                                            <span class="language-name" id="detectedLanguage">-</span>
+                                            <span class="confidence-badge" id="detectedConfidence">0%</span>
+                                        </div>
+                                    </div>
+                                    <div class="info-panel">
+                                        <h5 class="info-title">All Detected Languages</h5>
+                                        <div class="info-list" id="infoList"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Translator Demo -->
+                <div class="demo-card demo-panel" id="demo-translator" style="display: none;">
+                    <div class="demo-header">
+                        <div class="demo-icon">🌐</div>
+                        <h3 class="demo-title">Translator API</h3>
+                    </div>
+                    
+                    <div class="demo-body">
+                        <!-- Progress Bar (shown during download) -->
+                        <div class="progress-container" id="progressContainerTranslator" style="display: none;">
+                            <div class="progress-label">Downloading Translation Model</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFillTranslator"></div>
+                            </div>
+                            <div class="progress-percentage" id="progressPercentageTranslator">0%</div>
+                        </div>
+                        
+                        <!-- Demo Interface -->
+                        <div class="demo-interface" id="demoInterfaceTranslator" style="display: none;">
+                            <!-- Left Column: Input -->
+                            <div class="input-column">
+                                <!-- Language Selection -->
+                                <div class="language-selector">
+                                    <div class="language-select-group">
+                                        <label for="sourceLanguage" class="select-label">From:</label>
+                                        <select id="sourceLanguage" class="language-select">
+                                            <option value="en">English</option>
+                                            <option value="es">Spanish</option>
+                                            <option value="fr">French</option>
+                                            <option value="de">German</option>
+                                            <option value="it">Italian</option>
+                                            <option value="pt">Portuguese</option>
+                                            <option value="ja">Japanese</option>
+                                            <option value="ko">Korean</option>
+                                            <option value="zh">Chinese</option>
+                                        </select>
+                                    </div>
+                                    
+                                <button class="btn-swap" id="swapLanguages" aria-label="Swap source and target languages">
+                                    <span class="swap-icon" role="img" aria-label="Swap icon">⇄</span>
+                                </button>
+                                    
+                                    <div class="language-select-group">
+                                        <label for="targetLanguage" class="select-label">To:</label>
+                                        <select id="targetLanguage" class="language-select">
+                                            <option value="es">Spanish</option>
+                                            <option value="en">English</option>
+                                            <option value="fr">French</option>
+                                            <option value="de">German</option>
+                                            <option value="it">Italian</option>
+                                            <option value="pt">Portuguese</option>
+                                            <option value="ja">Japanese</option>
+                                            <option value="ko">Korean</option>
+                                            <option value="zh">Chinese</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <textarea 
+                                        id="textInputTranslator" 
+                                        class="text-input" 
+                                        placeholder="Type or paste text to translate..."
+                                        rows="5"
+                                    ></textarea>
+                                </div>
+                                
+                                <!-- Sample Text Buttons -->
+                                <div class="sample-texts">
+                                    <span class="sample-label">Try these examples:</span>
+                                    <div class="sample-buttons">
+                                        <button class="sample-btn-translator" data-text="Hello, how are you today?" data-source="en" data-target="es">🇺🇸→🇪🇸 Greet</button>
+                                        <button class="sample-btn-translator" data-text="Where is the nearest restaurant?" data-source="en" data-target="fr">🇺🇸→🇫🇷 Ask</button>
+                                        <button class="sample-btn-translator" data-text="Thank you very much for your help!" data-source="en" data-target="de">🇺🇸→🇩🇪 Thank</button>
+                                        <button class="sample-btn-translator" data-text="I would like to order a coffee, please." data-source="en" data-target="it">🇺🇸→🇮🇹 Order</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="demo-actions">
+                                    <button class="btn btn-primary" id="translateText">
+                                        <span class="btn-icon">🔄</span>
+                                        Translate
+                                    </button>
+                                    <button class="btn btn-secondary" id="clearTranslator">
+                                        <span class="btn-icon">🗑️</span>
+                                        Clear
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Right Column: Translation Results -->
+                            <div class="results-column">
+                                <div class="results-placeholder" id="resultsPlaceholderTranslator">
+                                    <div class="placeholder-content">
+                                        <span class="placeholder-icon">👈</span>
+                                        <p class="placeholder-text">Translation will appear here</p>
+                                    </div>
+                                </div>
+                                <div class="translation-result" id="translationResult" style="display: none;">
+                                    <div class="translation-header">
+                                        <h4 class="translation-title">Translation</h4>
+                                        <button class="btn-copy" id="copyTranslation" title="Copy to clipboard">
+                                            <span class="copy-icon">📋</span>
+                                        </button>
+                                    </div>
+                                    <div class="translation-text" id="translationText"></div>
+                                    <div class="translation-info" id="translationInfo"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Summarizer Demo -->
+                <div class="demo-card demo-panel" id="demo-summarizer" style="display: none;">
+                    <div class="demo-header">
+                        <div class="demo-icon">📝</div>
+                        <h3 class="demo-title">Summarizer API</h3>
+                    </div>
+                    
+                    <div class="demo-body">
+                        <!-- Progress Bar (shown during download) -->
+                        <div class="progress-container" id="progressContainerSummarizer" style="display: none;">
+                            <div class="progress-label">Downloading Summarization Model</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFillSummarizer"></div>
+                            </div>
+                            <div class="progress-percentage" id="progressPercentageSummarizer">0%</div>
+                        </div>
+                        
+                        <!-- Demo Interface -->
+                        <div class="demo-interface" id="demoInterfaceSummarizer" style="display: none;">
+                            <!-- Left Column: Input -->
+                            <div class="input-column">
+                                <!-- Summarization Options -->
+                                <div class="summarizer-options">
+                                    <div class="option-group">
+                                        <label for="summaryType" class="option-label">Type:</label>
+                                        <select id="summaryType" class="option-select">
+                                            <option value="key-points">Key Points</option>
+                                            <option value="tldr">TL;DR</option>
+                                            <option value="teaser">Teaser</option>
+                                            <option value="headline">Headline</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="option-group">
+                                        <label for="summaryLength" class="option-label">Length:</label>
+                                        <select id="summaryLength" class="option-select">
+                                            <option value="short">Short</option>
+                                            <option value="medium" selected>Medium</option>
+                                            <option value="long">Long</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="option-group">
+                                        <label for="summaryFormat" class="option-label">Format:</label>
+                                        <select id="summaryFormat" class="option-select">
+                                            <option value="markdown" selected>Markdown</option>
+                                            <option value="plain-text">Plain Text</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="option-group">
+                                        <label for="summaryLanguage" class="option-label">Language:</label>
+                                        <select id="summaryLanguage" class="option-select">
+                                            <option value="en" selected>English</option>
+                                            <option value="es">Spanish</option>
+                                            <option value="ja">Japanese</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <textarea 
+                                        id="textInputSummarizer" 
+                                        class="text-input" 
+                                        placeholder="Type or paste a long article, document, or text to summarize..."
+                                        rows="8"
+                                    ></textarea>
+                                    <div class="char-count" id="charCount">0 characters</div>
+                                </div>
+                                
+                                <!-- Sample Text Buttons -->
+                                <div class="sample-texts">
+                                    <span class="sample-label">Try these examples:</span>
+                                    <div class="sample-buttons">
+                                        <button class="sample-btn-summarizer" 
+                                                data-text="Artificial Intelligence is revolutionizing how we approach technology. Machine learning algorithms can now process vast amounts of data, identifying patterns that humans might miss. From healthcare diagnostics to autonomous vehicles, AI is transforming industries worldwide. However, this rapid advancement also raises important questions about ethics, privacy, and the future of work. As AI systems become more sophisticated, we must carefully consider how to harness their power responsibly while ensuring they benefit all of humanity. The development of AI safety protocols and ethical guidelines will be crucial in shaping a future where humans and machines can work together harmoniously." 
+                                                data-type="key-points" 
+                                                data-length="medium">📰 AI Article</button>
+                                        <button class="sample-btn-summarizer" 
+                                                data-text="The latest release of our web framework includes several groundbreaking features. The new reactive state management system offers improved performance with up to 40% faster rendering times. We've also introduced server-side streaming, allowing for progressive page loading that dramatically improves perceived performance. The updated component API is more intuitive and requires less boilerplate code. Developers can now use TypeScript types directly in template syntax, providing better IDE support and catching errors at compile time. Migration tools are available to help upgrade existing projects, and comprehensive documentation covers all new features with interactive examples." 
+                                                data-type="tldr" 
+                                                data-length="short">💻 Tech Update</button>
+                                        <button class="sample-btn-summarizer" 
+                                                data-text="Recent studies in quantum computing have demonstrated significant progress toward achieving quantum advantage in practical applications. Researchers at leading institutions have successfully increased qubit coherence times while reducing error rates through advanced error correction techniques. The implementation of topological qubits shows promise for building more stable quantum systems. Experimental results indicate that certain optimization problems can be solved exponentially faster than classical approaches. However, scaling these systems to handle real-world problems remains challenging due to environmental noise and the need for extremely low temperatures. Collaboration between academic institutions and industry partners is accelerating the development of quantum algorithms and hardware architectures." 
+                                                data-type="teaser" 
+                                                data-length="long">🔬 Research Paper</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="demo-actions">
+                                    <button class="btn btn-primary" id="summarizeText">
+                                        <span class="btn-icon">✨</span>
+                                        Summarize
+                                    </button>
+                                    <button class="btn btn-secondary" id="clearSummarizer">
+                                        <span class="btn-icon">🗑️</span>
+                                        Clear
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Right Column: Summary Results -->
+                            <div class="results-column">
+                                <div class="results-placeholder" id="resultsPlaceholderSummarizer">
+                                    <div class="placeholder-content">
+                                        <span class="placeholder-icon">👈</span>
+                                        <p class="placeholder-text">Summary will appear here</p>
+                                    </div>
+                                </div>
+                                <div class="summary-result" id="summaryResult" style="display: none;">
+                                    <div class="summary-header">
+                                        <h4 class="summary-title">Summary</h4>
+                                        <button class="btn-copy" id="copySummary" title="Copy to clipboard">
+                                            <span class="copy-icon">📋</span>
+                                        </button>
+                                    </div>
+                                    <div class="summary-text" id="summaryText"></div>
+                                    <div class="summary-info" id="summaryInfo"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Writer Demo -->
+                <div class="demo-card demo-panel" id="demo-writer" style="display: none;">
+                    <div class="demo-header">
+                        <div class="demo-icon">✍️</div>
+                        <h3 class="demo-title">Writer API</h3>
+                    </div>
+                    
+                    <div class="demo-body">
+                        <!-- Progress Bar (shown during download) -->
+                        <div class="progress-container" id="progressContainerWriter" style="display: none;">
+                            <div class="progress-label">Downloading Writing Model</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFillWriter"></div>
+                            </div>
+                            <div class="progress-percentage" id="progressPercentageWriter">0%</div>
+                        </div>
+                        
+                        <!-- Demo Interface -->
+                        <div class="demo-interface" id="demoInterfaceWriter" style="display: none;">
+                            <!-- Left Column: Input -->
+                            <div class="input-column">
+                                <!-- Writer Options -->
+                                <div class="writer-options">
+                                    <div class="option-group">
+                                        <label for="writerTone" class="option-label">Tone:</label>
+                                        <select id="writerTone" class="option-select">
+                                            <option value="formal">Formal</option>
+                                            <option value="neutral" selected>Neutral</option>
+                                            <option value="casual">Casual</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="option-group">
+                                        <label for="writerLength" class="option-label">Length:</label>
+                                        <select id="writerLength" class="option-select">
+                                            <option value="short">Short</option>
+                                            <option value="medium" selected>Medium</option>
+                                            <option value="long">Long</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="option-group">
+                                        <label for="writerFormat" class="option-label">Format:</label>
+                                        <select id="writerFormat" class="option-select">
+                                            <option value="markdown" selected>Markdown</option>
+                                            <option value="plain-text">Plain Text</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label for="writerPrompt" class="input-label">What do you want to write?</label>
+                                    <textarea 
+                                        id="writerPrompt" 
+                                        class="text-input" 
+                                        placeholder="Describe what you want to write... e.g., 'Write an email to my team about the upcoming product launch'"
+                                        rows="4"
+                                    ></textarea>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label for="writerContext" class="input-label">Context (optional):</label>
+                                    <textarea 
+                                        id="writerContext" 
+                                        class="text-input context-input" 
+                                        placeholder="Add any context that helps the AI write better content..."
+                                        rows="2"
+                                    ></textarea>
+                                </div>
+                                
+                                <!-- Sample Prompts -->
+                                <div class="sample-texts">
+                                    <span class="sample-label">Try these prompts:</span>
+                                    <div class="sample-buttons">
+                                        <button class="sample-btn-writer" data-prompt="email" data-tone="formal">📧 Email</button>
+                                        <button class="sample-btn-writer" data-prompt="blog" data-tone="neutral">✍️ Blog Post</button>
+                                        <button class="sample-btn-writer" data-prompt="review" data-tone="casual">⭐ Review</button>
+                                        <button class="sample-btn-writer" data-prompt="rpg" data-tone="neutral">🧙 RPG Character</button>
+                                        <button class="sample-btn-writer" data-prompt="support" data-tone="formal">🎧 Support</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="demo-actions">
+                                    <button class="btn btn-primary" id="writeContent">
+                                        <span class="btn-icon">✨</span>
+                                        Write
+                                    </button>
+                                    <button class="btn btn-secondary" id="clearWriter">
+                                        <span class="btn-icon">🗑️</span>
+                                        Clear
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Right Column: Output Results -->
+                            <div class="results-column">
+                                <div class="results-placeholder" id="resultsPlaceholderWriter">
+                                    <div class="placeholder-content">
+                                        <span class="placeholder-icon">👈</span>
+                                        <p class="placeholder-text">Generated content will appear here</p>
+                                    </div>
+                                </div>
+                                <div class="writer-result" id="writerResult" style="display: none;">
+                                    <div class="writer-header">
+                                        <h4 class="writer-title">Generated Content</h4>
+                                        <button class="btn-copy" id="copyWriterOutput" title="Copy to clipboard">
+                                            <span class="copy-icon">📋</span>
+                                        </button>
+                                    </div>
+                                    <div class="writer-text" id="writerText"></div>
+                                    <div class="writer-info" id="writerInfo"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rewriter Demo -->
+                <div class="demo-card demo-panel" id="demo-rewriter" style="display: none;">
+                    <div class="demo-header">
+                        <div class="demo-icon">🔄</div>
+                        <h3 class="demo-title">Rewriter API</h3>
+                    </div>
+                    
+                    <div class="demo-body">
+                        <!-- Progress Bar (shown during download) -->
+                        <div class="progress-container" id="progressContainerRewriter" style="display: none;">
+                            <div class="progress-label">Downloading Rewriter Model</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFillRewriter"></div>
+                            </div>
+                            <div class="progress-percentage" id="progressPercentageRewriter">0%</div>
+                        </div>
+                        
+                        <!-- Demo Interface -->
+                        <div class="demo-interface" id="demoInterfaceRewriter" style="display: none;">
+                            <!-- Left Column: Input -->
+                            <div class="input-column">
+                                <!-- Configuration Options -->
+                                <div class="config-section">
+                                    <div class="config-row">
+                                        <div class="config-group">
+                                            <label for="rewriteTone" class="config-label">Tone:</label>
+                                            <select id="rewriteTone" class="config-select">
+                                                <option value="as-is">As-Is</option>
+                                                <option value="more-formal">More Formal</option>
+                                                <option value="more-casual">More Casual</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="config-group">
+                                            <label for="rewriteLength" class="config-label">Length:</label>
+                                            <select id="rewriteLength" class="config-select">
+                                                <option value="as-is">As-Is</option>
+                                                <option value="shorter">Shorter</option>
+                                                <option value="longer">Longer</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="config-group">
+                                            <label for="rewriteFormat" class="config-label">Format:</label>
+                                            <select id="rewriteFormat" class="config-select">
+                                                <option value="plain-text">Plain Text</option>
+                                                <option value="as-is">As-Is</option>
+                                                <option value="markdown">Markdown</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Shared Context (Optional) -->
+                                <div class="input-group">
+                                    <label for="rewriteSharedContext" class="input-label">Shared Context (optional):</label>
+                                    <input 
+                                        id="rewriteSharedContext" 
+                                        class="text-input-small" 
+                                        type="text"
+                                        placeholder="e.g., 'This is an email to colleagues'"
+                                    />
+                                </div>
+                                
+                                <!-- Text Input -->
+                                <div class="input-group">
+                                    <label for="textInputRewriter" class="input-label">
+                                        Text to rewrite:
+                                        <span class="char-counter">(<span id="charCountRewriter">0</span> chars)</span>
+                                    </label>
+                                    <textarea 
+                                        id="textInputRewriter" 
+                                        class="text-input" 
+                                        placeholder="Type or paste text to rewrite..."
+                                        rows="6"
+                                    ></textarea>
+                                </div>
+                                
+                                <!-- Context for This Rewrite (Optional) -->
+                                <div class="input-group">
+                                    <label for="rewriteContext" class="input-label">Per-Rewrite Context (optional):</label>
+                                    <input 
+                                        id="rewriteContext" 
+                                        class="text-input-small" 
+                                        type="text"
+                                        placeholder="e.g., 'Make it sound professional'"
+                                    />
+                                </div>
+                                
+                                <!-- Sample Text Buttons -->
+                                <div class="sample-texts">
+                                    <span class="sample-label">Try these examples:</span>
+                                    <div class="sample-buttons">
+                                        <button class="sample-btn-rewriter" 
+                                                data-text="hey whats up? wanna grab lunch later?" 
+                                                data-tone="more-formal" 
+                                                data-length="as-is">
+                                            📧 Informal Email
+                                        </button>
+                                        <button class="sample-btn-rewriter" 
+                                                data-text="The product is very good and works well. I recommend it." 
+                                                data-tone="as-is" 
+                                                data-length="longer">
+                                            ⭐ Short Review
+                                        </button>
+                                        <button class="sample-btn-rewriter" 
+                                                data-text="In accordance with the aforementioned stipulations, we hereby request your presence at the quarterly business review meeting." 
+                                                data-tone="more-casual" 
+                                                data-length="shorter">
+                                            📝 Formal Text
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="demo-actions">
+                                    <button class="btn btn-primary" id="rewriteText">
+                                        <span class="btn-icon">🔄</span>
+                                        Rewrite
+                                    </button>
+                                    <button class="btn btn-secondary" id="clearRewriter">
+                                        <span class="btn-icon">🗑️</span>
+                                        Clear
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Right Column: Results -->
+                            <div class="results-column">
+                                <div class="results-placeholder" id="resultsPlaceholderRewriter">
+                                    <div class="placeholder-content">
+                                        <span class="placeholder-icon">👈</span>
+                                        <p class="placeholder-text">Rewritten text will appear here</p>
+                                    </div>
+                                </div>
+                                <div class="rewrite-result" id="rewriteResult" style="display: none;">
+                                    <div class="rewrite-header">
+                                        <h4 class="rewrite-title">Rewritten Text</h4>
+                                        <button class="btn-copy" id="copyRewritten" title="Copy rewritten text">
+                                            <span class="copy-icon">📋</span>
+                                        </button>
+                                    </div>
+                                    <div class="rewritten-text" id="rewrittenText"></div>
+                                    
+                                    <div class="rewrite-info" id="rewriteInfo"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Proofreader Demo -->
+                <div class="demo-card demo-panel" id="demo-proofreader" style="display: none;">
+                    <div class="demo-header">
+                        <div class="demo-icon">✅</div>
+                        <h3 class="demo-title">Proofreader API</h3>
+                    </div>
+                    
+                    <div class="demo-body">
+                        <!-- Progress Bar (shown during download) -->
+                        <div class="progress-container" id="progressContainerProofreader" style="display: none;">
+                            <div class="progress-label">Downloading Proofreader Model</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFillProofreader"></div>
+                            </div>
+                            <div class="progress-percentage" id="progressPercentageProofreader">0%</div>
+                        </div>
+                        
+                        <!-- Demo Interface -->
+                        <div class="demo-interface" id="demoInterfaceProofreader" style="display: none;">
+                            <!-- Left Column: Input -->
+                            <div class="input-column">
+                                <div class="input-group">
+                                    <label for="textInputProofreader" class="input-label">Enter text to proofread:</label>
+                                    <textarea 
+                                        id="textInputProofreader" 
+                                        class="text-input" 
+                                        placeholder="Type or paste text that needs proofreading..."
+                                        rows="8"
+                                    ></textarea>
+                                </div>
+                                
+                                <!-- Sample Text Buttons -->
+                                <div class="sample-texts">
+                                    <span class="sample-label">Try these examples:</span>
+                                    <div class="sample-buttons">
+                                        <button class="sample-btn-proofreader" data-text="I seen him yesterday at the store, and he bought two loafs of bread.">🍞 Grammar</button>
+                                        <button class="sample-btn-proofreader" data-text="The quick brown fox jumps over the lazy dog their running very fast.">🦊 Mixed Errors</button>
+                                        <button class="sample-btn-proofreader" data-text="She dont like going to the park on wendsday becuase its to crowded">📅 Multiple</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="demo-actions">
+                                    <button class="btn btn-primary" id="proofreadText">
+                                        <span class="btn-icon">✅</span>
+                                        Proofread
+                                    </button>
+                                    <button class="btn btn-secondary" id="clearProofreader">
+                                        <span class="btn-icon">🗑️</span>
+                                        Clear
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Right Column: Results -->
+                            <div class="results-column">
+                                <div class="results-placeholder" id="resultsPlaceholderProofreader">
+                                    <div class="placeholder-content">
+                                        <span class="placeholder-icon">👈</span>
+                                        <p class="placeholder-text">Corrected text and suggestions will appear here</p>
+                                    </div>
+                                </div>
+                                <div class="proofread-result" id="proofreadResult" style="display: none;">
+                                    <div class="proofread-header">
+                                        <h4 class="proofread-title">Corrected Text</h4>
+                                        <button class="btn-copy" id="copyCorrected" title="Copy corrected text">
+                                            <span class="copy-icon">📋</span>
+                                        </button>
+                                    </div>
+                                    <div class="corrected-text" id="correctedText"></div>
+                                    
+                                    <div class="corrections-section">
+                                        <h5 class="corrections-title">Corrections Made</h5>
+                                        <div class="corrections-list" id="correctionsList"></div>
+                                    </div>
+                                    
+                                    <div class="proofread-info" id="proofreadInfo"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Prompt API Demo -->
+                <div class="demo-card demo-panel" id="demo-prompt" style="display: none;">
+                    <div class="demo-header">
+                        <div class="demo-icon">💬</div>
+                        <h3 class="demo-title">Prompt API - Language Learning Assistant</h3>
+                    </div>
+                    
+                    <div class="demo-body">
+                        <!-- Progress Bar -->
+                        <div class="progress-container" id="progressContainerPrompt" style="display: none;">
+                            <div class="progress-label">Downloading Gemini Nano Model</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFillPrompt"></div>
+                            </div>
+                            <div class="progress-percentage" id="progressPercentagePrompt">0%</div>
+                        </div>
+                        
+                        <!-- Demo Interface -->
+                        <div class="demo-interface-prompt" id="demoInterfacePrompt" style="display: none;">
+                            <!-- System Prompt (Hidden) -->
+                            <input type="hidden" id="promptSystemPrompt" value="You are a friendly language learning tutor. Help users learn new languages by explaining grammar, vocabulary, pronunciation, and cultural context. You can also analyze images with text or objects to help with vocabulary and reading practice. Keep responses concise and educational.">
+                            
+                            <!-- Chat Container -->
+                            <div class="chat-container">
+                                <div class="chat-messages" id="chatMessages">
+                                    <!-- Messages will be added here dynamically -->
+                                </div>
+                            </div>
+                            
+                            <!-- Input Area -->
+                            <div class="chat-input-area">
+                                <!-- Image Preview -->
+                                <div class="image-preview-container" id="imagePreviewContainer" style="display: none;">
+                                    <img id="imagePreview" class="image-preview" alt="Preview">
+                                    <button class="remove-image-btn" id="removeImage" title="Remove image">×</button>
+                                </div>
+                                
+                                <!-- Sample Prompts -->
+                                <div class="sample-prompts">
+                                    <button class="sample-btn-prompt" data-prompt="How do I say 'Where is the bathroom?' in Spanish?">🚻 Common Phrase</button>
+                                    <button class="sample-btn-prompt" data-prompt="Explain the difference between 'por' and 'para' in Spanish">📚 Grammar</button>
+                                    <button class="sample-btn-prompt" data-prompt="Teach me 5 food-related words in French with pronunciation">🍽️ Vocabulary</button>
+                                    <button class="sample-btn-prompt" data-prompt="What's a polite way to greet someone in Japanese?">🙏 Etiquette</button>
+                                </div>
+                                
+                                <!-- Input Row -->
+                                <div class="chat-input-row">
+                                    <label for="promptImageUpload" class="image-upload-btn" aria-label="Upload image">
+                                        <span role="img" aria-label="Image upload icon">🖼️</span>
+                                        <input type="file" id="promptImageUpload" accept="image/*" class="visually-hidden" aria-label="Upload image file">
+                                    </label>
+                                    <textarea 
+                                        id="promptInput" 
+                                        class="chat-input" 
+                                        placeholder="Ask me anything about learning languages..."
+                                        rows="1"
+                                    ></textarea>
+                                    <button class="btn btn-primary chat-send-btn" id="sendPrompt" aria-label="Send message">
+                                        <span class="btn-icon" role="img" aria-label="Send icon">📤</span>
+                                        <span>Send</span>
+                                    </button>
+                                </div>
+                                
+                                <!-- Status Bar -->
+                                <div class="chat-status-bar">
+                                    <div class="token-usage" id="tokenUsage">
+                                        <span class="token-label">Tokens:</span>
+                                        <span class="token-value">0 / 0</span>
+                                    </div>
+                                    <button class="btn btn-secondary btn-small" id="clearPromptChat" aria-label="Clear chat history">
+                                        <span class="btn-icon" role="img" aria-label="Delete icon">🗑️</span>
+                                        <span>Clear Chat</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- About the Author Section -->
+    <section class="about-author">
+        <div class="container">
+            <div class="about-content">
+                <div class="author-image">
+                    <img src="/demos/chrome-aiv2/imgs/avatar.png" alt="Victor Sanchez Belmar" class="avatar">
+                </div>
+                <div class="author-bio">
+                    <h2 class="author-title">About the Author</h2>
+                    <h3 class="author-name">Víctor Sanchez Belmar</h3>
+                    <p class="author-badge">Google Developer Expert in Web Technologies</p>
+                    <p class="author-description">
+                        Víctor is a developer, lecturer and entrepreneur. Co-founded and run several startups including 
+                        <strong>mashmeio</strong> that provided video collaboration applications to universities and companies 
+                        all over the world with users in 71 countries.
+                    </p>
+                    <p class="author-description">
+                        His obsession is HTML5, AI, videogames and client-side applications. For the last couple of years, 
+                        Víctor has been organizing tech events and conferences for kids and adults at places like 
+                        <strong>HTML5 vs Android</strong>, <strong>Hack4Good Spain</strong>, <strong>HTML5Party</strong> 
+                        or <strong>JuntosDesdeCasa</strong> – in order to extend computer science and STEM.
+                    </p>
+                    <div class="author-links">
+                        <a href="https://x.com/victorsanchez" target="_blank" rel="noopener" class="author-link" aria-label="Follow on Twitter">
+                            <span>🐦 Twitter</span>
+                        </a>
+                        <a href="https://digitalmishaps.com" target="_blank" rel="noopener" class="author-link" aria-label="Visit website">
+                            <span>🌐 Digital Mishaps</span>
+                        </a>
+                        <a href="https://developers.google.com/profile/u/victorsb" target="_blank" rel="noopener" class="author-link" aria-label="Google Developer Expert">
+                            <span>⭐ GDE Profile</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>&copy; 2025 Victor Sanchez Belmar, GDE in Web Technologies. Built for DevFest 2025.</p>
+                    <p>Powered by Chrome Built-in AI APIs and Gemini Nano</p>
+                </div>
+                <div class="footer-links">
+                    <a href="https://developer.chrome.com/docs/ai" target="_blank" class="footer-link">Chrome AI Docs</a>
+                    <a href="https://x.com/victorsanchez" target="_blank" class="footer-link">@VictorSanchez</a>
+                    <a href="https://digitalmishaps.com" target="_blank" class="footer-link">Digital Mishaps</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript (ES6 Modules) -->
+    <script type="module" src="/demos/chrome-aiv2/script.js"></script>
+</body>
+</html>
